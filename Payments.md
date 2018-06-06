@@ -50,37 +50,44 @@ To cater for both scenarios, all payment requests made by the SDK return a `Paym
 The example below demonstrates a card token payment flow that handles both 3DS and non-3DS card payments:
 
 ```c#
-            var paymentRequest = new PaymentRequest<TokenSource>(
-                new TokenSource("tok_ubfj2q76miwundwlk72vxt2i7q"), 
-                Currency.USD, 
-                999
-            );
+var paymentRequest = new PaymentRequest<TokenSource>(
+    new TokenSource("tok_ubfj2q76miwundwlk72vxt2i7q"), 
+    Currency.USD, 
+    999
+)
+{
+    Capture = false
+};
 
-            var apiResponse = await api.Payments.RequestAsync(paymentRequest);
+var apiResponse = await api.Payments.RequestAsync(paymentRequest);
 
-            if (apiResponse.HasErrors)
-                return ShowValidationMessage(apiResponse.Error);
+if (apiResponse.HasErrors)
+    return ShowValidationMessage(apiResponse.Error);
 
-            if (apiResponse.Result.IsPending)
-            {
-                var pending = apiResponse.Result.Pending;
+if (apiResponse.Result.IsPending)
+{
+    var pending = apiResponse.Result.Pending;
 
-                if (pending.RequiresRedirect())
-                    return RedirectCustomer(pending.GetRedirectLink().Href);
-            }
+    if (pending.RequiresRedirect())
+        return RedirectCustomer(pending.GetRedirectLink().Href);
+}
 
-            // otherwise payment was processed
-            var payment = apiResponse.Result.Payment;
+// otherwise payment was processed
+var payment = apiResponse.Result.Payment;
 
-            if (payment.Approved)
-            {
-                // provides access to payment source
-                // e.g. payment.Source.CardType
-                return Success(payment);
-            }
-            
-            // Declined
-            return Declined(payment);
+if (payment.Approved)
+{
+    // auth successful, capture the payment
+    if (payment.CanCapture())
+    {
+        await api.Payments.CaptureAsync(payment.Id);
+    }
+        
+    return Approved(payment, payment.Source.CardType);
+}
+
+// Declined
+return Declined(payment);
 ```
 
 #### Hypermedia
