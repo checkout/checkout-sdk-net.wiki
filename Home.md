@@ -27,7 +27,7 @@ var paymentResponse = await api.Payments.RequestAsync(...);
 
 ## General Usage
 
-All API operations return an `ApiResponse` or `ApiResponse<TResult>` that provide access to the underlying HTTP status code and result object where applicable.
+All API operations return an `ApiResponse` or `ApiResponse<TResult>` that provides access to the underlying HTTP status code and result object where applicable.
 
 To make the SDK as intuitive as possible, each API operation will typically have a corresponding request and response type. For example:
 
