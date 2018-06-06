@@ -40,3 +40,7 @@ var actionId = response.Result.ActionId;
 All parameters required by our API must be passed in the request object constructor. All optional parameters are set using property setters.
 
 For detailed examples, please see [[API Resources]].
+
+### Error Handling
+
+TODO
