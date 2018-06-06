@@ -1,0 +1,38 @@
+The Checkout.com SDK for .NET makes it easy for .NET developers to consume Checkout.com APIs from their .NET Framework and .NET Core applications.
+
+We have tried to make the SDK as intuitive as possible, staying as close to our [API specification](https://docs.checkout.com/reference) as possible.
+
+## Installing the SDK
+
+The SDK can be installed from [NuGet](https://www.nuget.org/packages/CheckoutSDK). We also publish unstable builds to [MyGet](https://www.myget.org/feed/checkout/package/nuget/CheckoutSDK).
+
+## Quickstart
+
+To start making API requests you need to create an instance of `CheckoutApi` providing your Checkout.com secret API key:
+
+```c#
+var api = CheckoutApi.Create("sk_70d144d5-92bd-4040-83cf-faeb978b3d75", true);
+```
+
+The second parameter determines whether the SDK will use our Sandbox API (default) or Production. For testing purposes you should use Sandbox.
+
+`CheckoutApi` provides access to each of our API resources, for example:
+
+```c#
+var tokenResponse = await api.Tokens.RequestAsync(...);
+var paymentResponse = await api.Payments.RequestAsync(...);
+``` 
+
+### General Usage
+
+All API operations return an `ApiResponse` or `ApiResponse<TResult>` that provide access to the underlying HTTP status code and result object where applicable.
+
+To make the SDK as intuitive as possible, each API operation will typically have a corresponding request and response type. For example:
+
+```c#
+var refundRequest = new RefundRequest { Amount = 100 };
+ApiResponse<RefundResponse> response = await api.Payments.RefundAsync("pay_xxx", refundRequest);
+var actionId = response.Result.ActionId;
+```
+
+For detailed examples, please see [[API Operations]].
