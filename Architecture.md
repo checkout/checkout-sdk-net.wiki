@@ -31,7 +31,7 @@ Each resource client is really a thin wrapper around an internal class responsib
 
 All of our services are backed by an interface making them both mock and DI friendly. We recommend to depend on the interfaces rather than concrete types in your code, i.e. `ICheckoutApi` rather than `CheckoutApi`. This makes it easier for you to swap out the implementation or override dependencies if necessary.
 
-If you are using the SDK in a .NET Core application you can use the [CheckoutSDK.Microsoft.Extensions](https://www.nuget.org/packages/CheckoutSDK.Microsoft.Extensions) package to register the SDK with the built-in DI container. [Read more|.NET Core].
+If you are using the SDK in a .NET Core application you can use the [CheckoutSDK.Microsoft.Extensions](https://www.nuget.org/packages/CheckoutSDK.Microsoft.Extensions) package to register the SDK with the built-in DI container. [[Read more|.NET Core]].
 
 ## Serialization
 
