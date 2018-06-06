@@ -37,4 +37,4 @@ ApiResponse<RefundResponse> response = await api.Payments.RefundAsync("pay_xxx",
 var actionId = response.Result.ActionId;
 ```
 
-For detailed examples, please see [[API Operations]].
+For detailed examples, please see [[API Resources]].
