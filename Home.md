@@ -37,4 +37,6 @@ ApiResponse<RefundResponse> response = await api.Payments.RefundAsync("pay_xxx",
 var actionId = response.Result.ActionId;
 ```
 
+All parameters required by our API must be passed in the request object constructor. All optional parameters are set using property setters.
+
 For detailed examples, please see [[API Resources]].
