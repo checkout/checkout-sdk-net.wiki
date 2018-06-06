@@ -43,4 +43,25 @@ For detailed examples, please see [[API Resources]].
 
 ### Error Handling
 
-TODO
+If you send invalid data to our APIs we return a `HTTP 422` response with a JSON error similar to the following:
+
+```json
+{
+  "request_id": "b20f81ac-e6e7-40a2-b048-92e319da030c",
+  "error_type": "request_invalid",
+  "error_codes": [
+    "payment_source_required"
+  ]
+}
+```
+
+The error details can be accessed from `ApiResponse.Error` or `ApiResponse<TResult>.Error`. We recommend you check `HasError` on the response before proceeding with any other processing.
+
+```c#
+var apiResponse = await api.Payments.RequestAsync(paymentRequest);
+if (apiResponse.HasError)
+    return ShowError(apiResponse.Error.ErrorCodes);
+
+// proceed
+```
+
