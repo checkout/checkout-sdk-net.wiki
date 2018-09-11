@@ -27,14 +27,12 @@ var paymentResponse = await api.Payments.RequestAsync(...);
 
 ## General Usage
 
-All API operations return an `ApiResponse` or `ApiResponse<TResult>` that provides access to the underlying HTTP status code and result object where applicable.
-
 To make the SDK as intuitive as possible, each API operation will typically have a corresponding request and response type. For example:
 
 ```c#
 var refundRequest = new RefundRequest { Amount = 100 };
-ApiResponse<RefundResponse> response = await api.Payments.RefundAsync("pay_xxx", refundRequest);
-var actionId = response.Result.ActionId;
+var refundResponse = await api.Payments.RefundAsync("pay_xxx", refundRequest);
+var actionId = refundResponse.ActionId;
 ```
 
 All parameters required by our API must be passed in the request object constructor. All optional parameters are set using property setters.
@@ -42,6 +40,10 @@ All parameters required by our API must be passed in the request object construc
 For detailed examples, please see [[API Resources]].
 
 ### Error Handling
+
+With the exception of the cases below, the SDK will throw a `CheckoutApiException` if a non-successful HTTP status code is returned. 
+
+#### Validation Errors (HTTP 422)
 
 If you send invalid data to our APIs we return a `HTTP 422` response with a JSON error similar to the following:
 
@@ -55,13 +57,21 @@ If you send invalid data to our APIs we return a `HTTP 422` response with a JSON
 }
 ```
 
-The error details can be accessed from `ApiResponse.Error` or `ApiResponse<TResult>.Error`. We recommend you check `HasError` on the response before proceeding with any other processing.
+The SDK will throw a `CheckoutValidationException` which can be caught to obtain the underlying validation error details:
 
 ```c#
-var apiResponse = await api.Payments.RequestAsync(paymentRequest);
-if (apiResponse.HasError)
-    return ShowError(apiResponse.Error.ErrorCodes);
+try
+{
+    var apiResponse = await api.Payments.RequestAsync(paymentRequest);
+}
+catch (CheckoutValidationException validEx)
+{
+    return ShowError(validEx.Error);
+}
 
-// proceed
 ```
+
+#### Resource Not Found (HTTP 404)
+
+In the event of a resource not being present the SDK will throw a CheckoutResourceNotFoundException.
 
