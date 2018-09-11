@@ -51,44 +51,39 @@ To cater for both scenarios, all payment requests made by the SDK return `Paymen
 The example below demonstrates a card token payment flow that handles both 3DS and non-3DS card payments:
 
 ```c#
-var paymentRequest = new PaymentRequest<TokenSource>(
-    new TokenSource("tok_ubfj2q76miwundwlk72vxt2i7q"), 
-    Currency.USD, 
-    999
-)
+try
 {
-    Capture = false
-};
+    var paymentResponse = await api.Payments.RequestAsync(paymentRequest);
 
-var apiResponse = await api.Payments.RequestAsync(paymentRequest);
-
-if (apiResponse.HasErrors)
-    return ShowValidationMessage(apiResponse.Error);
-
-if (apiResponse.Result.IsPending)
-{
-    var pending = apiResponse.Result.Pending;
-
-    if (pending.RequiresRedirect())
-        return RedirectCustomer(pending.GetRedirectLink().Href);
-}
-
-// otherwise payment was processed
-var payment = apiResponse.Result.Payment;
-
-if (payment.Approved)
-{
-    // auth successful, capture the payment
-    if (payment.CanCapture())
+    // 3D-Secure / Alternative Payments
+    if (paymentResponse.IsPending && paymentResponse.RequiresRedirect())
     {
-        await api.Payments.CaptureAsync(payment.Id);
+        return RedirectCustomer(paymentResponse.Pending.GetRedirectLink().Href);
     }
-        
-    return Approved(payment, payment.Source.CardType);
-}
 
-// Declined
-return Declined(payment);
+    var payment = paymentResponse.Payment;
+
+    if (payment.Approved)
+    {
+        if (payment.CanCapture()) // if not using auto capture
+        {
+            await api.Payments.CaptureAsync(paymentResponse.Payment.Id);
+        }
+
+        return Approved(payment);
+    }
+
+    return Declined();
+}
+catch (CheckoutValidationException validationEx)
+{
+    return ShowValidationMessage(validationEx.Error);
+}
+catch (CheckoutApiException apiEx)
+{
+    Log.Error(apiEx, "Checkout API returned {HttpStatusCode}", apiEx.HttpStatusCode);
+    throw;
+}
 ```
 
 #### Hypermedia
