@@ -73,5 +73,5 @@ catch (CheckoutValidationException validEx)
 
 #### Resource Not Found (HTTP 404)
 
-In the event of a resource not being present the SDK will throw a CheckoutResourceNotFoundException.
+In the event of a resource not being present the SDK will throw a `CheckoutResourceNotFoundException`.
 
