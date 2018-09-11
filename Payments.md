@@ -58,7 +58,17 @@ Assuming the payment request does not return an error, the payments API can retu
 1. Pending (HTTP 202) - Asynchronous payment methods or any that require a redirect such as 3D-Secure payments
 2. Successfully Processed (HTTP 201) - Could be approved or declined
 
-To cater for both scenarios, all payment requests made by the SDK return `PaymentResponse<TSource>`, a union type that exposes both possible return types.
+To cater for both scenarios, all payment requests made by the SDK return `PaymentResponse<TSource>`, a union type that exposes both return types:
+
+```c#
+public class PaymentResponse<TSource>
+{
+    public PaymentPending Pending { get; set; }
+    public PaymentProcessed<TSource> Payment { get; set; }
+
+    public bool IsPending => Pending != null;
+}
+```
 
 The example below demonstrates a card token payment flow that handles both 3DS and non-3DS card payments:
 
