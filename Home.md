@@ -1,6 +1,6 @@
 The Checkout.com SDK for .NET makes it easy for .NET developers to consume Checkout.com APIs from their .NET Framework and .NET Core applications.
 
-We have tried to make the SDK as intuitive as possible, staying as close to our [API specification](https://docs.checkout.com/reference) as possible.
+We have tried to make the SDK as intuitive as possible, staying as close to our [API specification](https://api-reference.checkout.com) as possible.
 
 ## Installing the SDK
 
