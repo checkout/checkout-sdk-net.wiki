@@ -3,5 +3,7 @@
 - **[[Architecture]]**
   - [[Logging]]
 - **[[API Resources]]**
-  - [[Payments]]
+  - **Payments**
+    - [[Request a Payment]]
+    - [[Get Payment Details]]
   - [[Tokens]]
