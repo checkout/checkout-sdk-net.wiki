@@ -1,7 +1,5 @@
 The Checkout.com Payments API provides a unified integration experience for a variety of payment methods. 
 
-## Requesting a payment
-
 To request a payment you must create an instance of `PaymentRequest<TSource>` where `TSource` is the source of payment, for example:
 
 ```c#
@@ -11,7 +9,7 @@ var paymentResponse = await api.Payments.RequestAsync(paymentRequest);
 
 The above demonstrates the minimum information required to request a payment from a card or digital wallet token. For full details of the available parameters, see the [API Reference](https://api-reference.checkout.com).
 
-### Request a card payment
+## Request a card payment
 
 There are a number of ways to request a card payment, as indicated below.
 
@@ -51,7 +49,7 @@ var paymentRequest = new PaymentRequest<CardSource>(
 );
 ```
 
-### Payment Responses
+## Payment Responses
 
 Assuming the payment request is valid, the Payments API can return one of two responses:
 
@@ -114,11 +112,11 @@ catch (CheckoutApiException apiEx)
 }
 ```
 
-#### Determining Payment Outcome
+### Determining Payment Outcome
 
 To determine the success of a _processed_ payment, always use the `Approved` property. 
 
-#### Obtaining Source Details
+### Obtaining Source Details
 
 When a payment is successfully processed the response will include the payment source details. If the source is _reusable_, such as a card, the response will include a source ID that can be used for subsequent payments. 
 
@@ -140,7 +138,7 @@ var apm = paymentResponse.Payment.Source.AsApm();
 SaveApmDetails(apm.Id, apm.Type, apm["iban"], apm["sofort_id"]);
 ```
 
-### Hypermedia
+## Hypermedia
 
 Our API responses may include hypermedia links describing additional actions that can be be performed on the resource. Any pending payments that require a redirect will include a `redirect` link that you should direct your customer to. The SDK provides convenience methods for many of these links, such as the `RequiresRedirect()` and `GetRedirectLink()` methods above.
 
