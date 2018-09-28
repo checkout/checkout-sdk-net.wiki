@@ -12,7 +12,7 @@ GetPaymentResponse payment = await _api.Payments.GetAsync("pay_y3oqhf46pyzuxjbcn
 GetPaymentResponse payment = await _api.Payments.GetAsync("sid_ubfj2q76miwundwlk72vxt2i7q");
 ```
 
-### Get Payment Response
+## Get Payment Response
 
 The response includes the full details of the payment including its current status. If the payment source is _reusable_, such as a card, the response will include a source ID that can be used for subsequent payments. 
 
