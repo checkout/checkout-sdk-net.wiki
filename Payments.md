@@ -124,9 +124,18 @@ When a payment is successfully processed the response will include the payment s
 
 Given the source type can vary you will need to cast to the appropriate type to obtain full details. Extension methods are provided for this purpose:
 
+*Cards*
+
 ```c#
 var card = paymentResponse.Payment.Source.AsCard();
 SaveCardDetails(card.Id, card.Scheme, card.Last4, card.Fingerprint, card.ExpiryMonth, card.ExpiryYear);
+```
+
+*Alternative Payment Methods*
+
+```c#
+var apm = paymentResponse.Payment.Source.AsApm();
+SaveApmDetails(apm.Id, apm.Type, apm["iban"]);
 ```
 
 ### Hypermedia
