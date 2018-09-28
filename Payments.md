@@ -133,9 +133,11 @@ SaveCardDetails(card.Id, card.Scheme, card.Last4, card.Fingerprint, card.ExpiryM
 
 **Alternative Payment Methods**
 
+Since the response fields can vary for Alternative Payment Methods they are exposed as a dictionary type using the field names as per the [API Reference](https://api-reference.checkout.com).
+
 ```c#
 var apm = paymentResponse.Payment.Source.AsApm();
-SaveApmDetails(apm.Id, apm.Type, apm["iban"]);
+SaveApmDetails(apm.Id, apm.Type, apm["iban"], apm["sofort_id"]);
 ```
 
 ### Hypermedia
