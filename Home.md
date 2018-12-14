@@ -16,7 +16,7 @@ var api = CheckoutApi.Create("sk_70d144d5-92bd-4040-83cf-faeb978b3d75", true);
 
 The second parameter determines whether the SDK will use our Sandbox API (default) or Production. For testing purposes you should use Sandbox.
 
-See [[Configuration]] for more details on how to configure the SDK.
+See [[configuration|.NET-Core]] for more details on how to configure the SDK.
 
 `CheckoutApi` provides access to each of our API resources, for example:
 
