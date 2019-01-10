@@ -14,7 +14,10 @@ GetPaymentResponse payment = await _api.Payments.GetAsync("sid_ubfj2q76miwundwlk
 
 ## Get Payment Response
 
-The response includes the full details of the payment including its current status. If the payment source is _reusable_, such as a card, the response will include a source ID that can be used for subsequent payments. 
+The response includes the full details of the payment including its current status and an `Approved` flag indicating whether the Authorization or Capture was successful. This should always be used to determine the success of a payment rather than building any logic around response codes. 
+
+If the payment source is _reusable_, such as a card, the response will include a source ID that can be used for subsequent payments. 
+
 
 As the source type can vary you will need to cast to the appropriate type to obtain full details. Extension methods are provided for this purpose:
 
