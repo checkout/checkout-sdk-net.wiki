@@ -60,3 +60,9 @@ var configuration = new CheckoutConfiguration("sk_xxx", true);
 var apiClient = new ApiClient(configuration, httpClientFactory);
 var checkoutApi = new CheckoutApi(apiClient, configuration);
 ```
+
+### .NET Core 2.1+
+
+For .NET Core applications you can make use of Microsoft's [HttpClientFactory](https://docs.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/use-httpclientfactory-to-implement-resilient-http-requests) which addresses some of the issues with reusing `HttpClient` instances.
+
+An example can be found in the Sample application.
